@@ -1,7 +1,12 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import './Navbar.css'
 
 const Navbar = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const location = useLocation()
+  const navigate = useNavigate()
+
   const robotTypes = [
     'Industrial',
     'Service',
@@ -12,20 +17,50 @@ const Navbar = () => {
   ]
 
   const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId.toLowerCase())
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
+    if (location.pathname !== '/') {
+      navigate('/')
+      setTimeout(() => {
+        const element = document.getElementById(sectionId.toLowerCase())
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' })
+        }
+      }, 100)
+    } else {
+      const element = document.getElementById(sectionId.toLowerCase())
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' })
+      }
     }
+    setIsMenuOpen(false)
+  }
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen)
+  }
+
+  const closeMenu = () => {
+    setIsMenuOpen(false)
   }
 
   return (
     <nav className="navbar">
       <div className="nav-container">
-        <div className="nav-logo">
+        <Link to="/" className="nav-logo" onClick={closeMenu}>
           <span className="logo-icon">🤖</span>
           <span className="logo-text">RoboTech</span>
-        </div>
-        <ul className="nav-menu">
+        </Link>
+        
+        <button 
+          className={`hamburger ${isMenuOpen ? 'active' : ''}`}
+          onClick={toggleMenu}
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
           {robotTypes.map((type) => (
             <li key={type} className="nav-item">
               <button
@@ -36,6 +71,15 @@ const Navbar = () => {
               </button>
             </li>
           ))}
+          <li className="nav-item">
+            <Link 
+              to="/creator-corner" 
+              className="nav-link creator-corner-link"
+              onClick={closeMenu}
+            >
+              Creator Corner
+            </Link>
+          </li>
         </ul>
       </div>
     </nav>

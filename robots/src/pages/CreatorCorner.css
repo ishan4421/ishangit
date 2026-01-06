@@ -1,0 +1,22 @@
+.creator-corner {
+  min-height: 100vh;
+  background: #0f172a;
+  padding-top: 80px;
+}
+
+.creator-corner-content {
+  padding: 4rem 2rem;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+}
+
+.content-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .creator-corner-content {
+    padding: 2rem 1rem;
+  }
+}
+
