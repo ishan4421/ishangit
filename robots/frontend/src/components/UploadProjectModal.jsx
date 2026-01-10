@@ -111,7 +111,7 @@ const UploadProjectModal = ({ onClose, onSubmit }) => {
     }
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     // Create project object
     const newProject = {
       id: Date.now(),
@@ -131,7 +131,7 @@ const UploadProjectModal = ({ onClose, onSubmit }) => {
     }
     
     if (onSubmit) {
-      onSubmit(newProject)
+      await onSubmit(newProject)
     }
     onClose()
   }

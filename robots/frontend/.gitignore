@@ -23,3 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 
+# Docker
+.dockerignore
+docker-compose.override.yml
+

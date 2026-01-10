@@ -1,0 +1,60 @@
+version: "3.9"
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:8080
+    container_name: robots-frontend
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+    networks:
+      - robots-network
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: robots-backend
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: postgres
+      DB_SCHEMA: robots
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - robots-network
+
+  db:
+    image: postgres:16
+    container_name: robots-db
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - robots-network
+
+volumes:
+  postgres_data:
+
+networks:
+  robots-network:
+    driver: bridge
