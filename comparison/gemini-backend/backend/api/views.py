@@ -15,7 +15,7 @@ from .models import (
 
 
 # 🔴 HARD-CODED API KEY (DEV ONLY)
-genai.configure(api_key="AIzaSyDfEHG6CeaMA97DPYUn956XPVbX8vuDAPA")
+
 
 # selected_model = "gemini-2.5-flash"
 # model = genai.GenerativeModel(selected_model)
