@@ -1,0 +1,128 @@
+================================================================================
+  ROBOTICS FUTURE - DATABASE SCHEMA DIAGRAM (TEXT)
+  Schema: robotics_future (PostgreSQL)
+================================================================================
+
+
+1. TABLE RELATIONSHIPS (ENTITY RELATIONSHIP)
+--------------------------------------------
+
+    +----------+
+    |  users   |
+    +----------+
+         |
+         | 1:N  authors
+         +------> +----------+
+         |       |  blogs   |
+         |       +----------+
+         |
+         | 1:N  creates
+         +------> +----------+
+         |       |  events  |
+         |       +----------+
+         |            |
+         |            | 1:N  has
+         |            +------> +---------------------+
+         |                     | event_join_requests |
+         |                     +---------------------+
+         |
+         | 1:N  submits
+         +------> (event_join_requests, see above)
+         |
+         | 1:N  authors
+         +------> +----------+
+                 | projects |
+                 +----------+
+                      |
+                      | N:1  category
+                      +------> +-------------------+
+                      |       | project_categories|
+                      |       +-------------------+
+                      |            |
+                      |            | 1:N  parent/children (self)
+                      |            +------> (project_categories)
+                      |
+                      | 1:N  has
+                      +------> +------------------+
+                               | project_keywords |
+                               +------------------+
+
+
+2. RELATIONSHIP SUMMARY
+----------------------
+
+  Parent                Child                  Cardinality   Description
+  ------                -----                  ----------   -----------
+  users                 blogs                  1 : N        User authors many blogs
+  users                 events                 1 : N        User creates many events
+  users                 event_join_requests    1 : N        User submits join requests
+  users                 projects              1 : N        User authors many projects
+  events                event_join_requests    1 : N        Event has many join requests
+  project_categories   project_categories     1 : N (self) Category tree (parent->children)
+  project_categories   projects              1 : N        Category has many projects
+  projects              project_keywords       1 : N        Project has many keywords/tags
+
+
+3. TABLES AND COLUMNS (robotics_future schema)
+----------------------------------------------
+
+  USERS
+  -----
+    id (PK), username (UK), email (UK), password,
+    full_name, bio, linkedin_url,
+    created_at, updated_at
+    (+ Django AbstractUser: first_name, last_name, is_staff, is_active, date_joined, last_login, is_superuser)
+
+  BLOGS
+  -----
+    id (PK), author_id (FK -> users), title, slug (UK), summary, body,
+    cover_image_url, is_published,
+    created_at, updated_at
+
+  EVENTS
+  ------
+    id (PK), created_by_id (FK -> users), title, description, event_type,
+    start_at, end_at, timezone, location_or_link, is_online, max_participants,
+    created_at, updated_at
+
+  EVENT_JOIN_REQUESTS
+  -------------------
+    id (PK), event_id (FK -> events), user_id (FK -> users),
+    message, status (pending/approved/rejected),
+    created_at
+    UNIQUE (event_id, user_id)
+
+  PROJECT_CATEGORIES
+  ------------------
+    id (PK), parent_id (FK -> project_categories, nullable), name, slug (UK),
+    description, order, created_at
+
+  PROJECTS
+  --------
+    id (PK), author_id (FK -> users), category_id (FK -> project_categories, nullable),
+    title, description, cover_image_url, project_url, is_public,
+    created_at, updated_at
+
+  PROJECT_KEYWORDS
+  ----------------
+    id (PK), project_id (FK -> projects), keyword
+    UNIQUE (project_id, keyword)
+
+
+4. SIMPLIFIED FLOW (WHO CONNECTS TO WHAT)
+-----------------------------------------
+
+  users ----< blogs
+  users ----< events ----< event_join_requests >---- users
+  users ----< projects ----< project_keywords
+                |
+                +----> project_categories (category_id)
+  project_categories ----< project_categories (parent_id, tree)
+
+  Legend:  ----<   one-to-many (parent to child)
+           >----   many-to-one (child to parent)
+
+
+================================================================================
+  Full table names: robotics_future.users, robotics_future.blogs, etc.
+================================================================================

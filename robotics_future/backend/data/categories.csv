@@ -1,0 +1,51 @@
+slug,parent_slug,name,order,description
+industry-application,,Industry & Application,10,Robotics by industry and application domain
+manufacturing-industrial,industry-application,Manufacturing & Industrial,1,Factories assembly lines and industrial automation
+automotive,manufacturing-industrial,Automotive,1,Vehicle assembly welding and painting
+electronics-assembly,manufacturing-industrial,Electronics & Assembly,2,PCB assembly and precision electronics
+warehousing-logistics,manufacturing-industrial,Warehousing & Logistics,3,Picking packing and warehouse automation
+food-beverage,manufacturing-industrial,Food & Beverage,4,Processing packaging and handling
+healthcare,industry-application,Healthcare,2,Medical and hospital robotics
+surgical-systems,healthcare,Surgical Systems,1,Minimally invasive and robotic surgery
+rehabilitation,healthcare,Rehabilitation,2,Prosthetics exoskeletons and therapy
+hospital-logistics,healthcare,Hospital Logistics,3,Pharmacy delivery and supply
+diagnostics,healthcare,Diagnostics,4,Lab automation and imaging
+agriculture,industry-application,Agriculture,3,Agricultural and farming robotics
+harvesting,agriculture,Harvesting,1,Picking and harvesting automation
+planting-seeding,agriculture,Planting & Seeding,2,Autonomous planting and seeding
+livestock,agriculture,Livestock,3,Dairy feeding and monitoring
+service-hospitality,industry-application,Service & Hospitality,4,Hotels cleaning and customer service
+cleaning,service-hospitality,Cleaning,1,Floor cleaning and sanitation
+delivery,service-hospitality,Delivery,2,Indoor and last-mile delivery
+customer-service,service-hospitality,Customer Service,3,Reception and guidance
+defense-security,industry-application,Defense & Security,5,Surveillance EOD and defense
+space-exploration,industry-application,Space & Exploration,6,Orbiters rovers and space systems
+marine-underwater,industry-application,Marine & Underwater,7,ROVs AUVs and underwater
+construction-mining,industry-application,Construction & Mining,8,Excavation demolition and heavy duty
+education-research,industry-application,Education & Research,9,Labs universities and R&D
+capabilities,,Robot Capabilities,20,By capability and technology
+manipulation,capabilities,Manipulation,1,Arms hands and end effectors
+grippers-end-effectors,manipulation,Grippers & End Effectors,1,Grippers suction and tool changers
+arm-movement,manipulation,Arm Movement,2,Kinematics and motion planning
+dexterous-hands,manipulation,Dexterous Hands,3,Multi-finger and human-like hands
+vision-perception,capabilities,Vision & Perception,2,Sensing and understanding environment
+object-recognition,vision-perception,Object Recognition,1,Detection classification and tracking
+navigation-slam,vision-perception,Navigation & SLAM,2,Mapping localization and path planning
+depth-sensing,vision-perception,Depth Sensing,3,LiDAR RGB-D and 3D perception
+locomotion,capabilities,Locomotion,3,How robots move
+wheeled,locomotion,Wheeled,1,Differential Ackermann and omnidirectional
+legged,locomotion,Legged,2,Bipedal quadruped and multi-legged
+flying-drones,locomotion,Flying & Drones,3,UAVs and aerial robots
+crawling,locomotion,Crawling,4,Snake and crawler robots
+human-robot-interaction,capabilities,Human-Robot Interaction,4,HRI and interfaces
+speech-nlp,human-robot-interaction,Speech & NLP,1,Voice and natural language
+gesture-recognition,human-robot-interaction,Gesture Recognition,2,Hand and body gesture
+hri-interfaces,human-robot-interaction,HRI Interfaces,3,Collaborative and safe HRI
+autonomy-ai,capabilities,Autonomy & AI,5,Planning learning and decision making
+path-planning,autonomy-ai,Path Planning,1,Motion and path planning
+decision-making,autonomy-ai,Decision Making,2,Task planning and reasoning
+learning-adaptation,autonomy-ai,Learning & Adaptation,3,RL imitation and adaptation
+power-actuation,capabilities,Power & Actuation,6,Actuators and power systems
+hydraulic,power-actuation,Hydraulic,1,Hydraulic actuators and systems
+electric,power-actuation,Electric,2,Motors servos and drives
+soft-robotics,power-actuation,Soft Robotics,3,Soft actuators and compliant systems
