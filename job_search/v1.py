@@ -8,21 +8,29 @@ from psycopg2.extras import RealDictCursor
 from pydantic import BaseModel
 import json
 
+local = False
 
 app = FastAPI()
 
 UPLOAD_DIR = "uploaded_images"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
-DB_CONFIG = {
-    "host": "localhost",
-    "port": 5432,
-    "dbname": "postgres",
-    "user": "postgres",
-    "password": "postgres"   # <-- replace with your actual password
-}
-
-
+if local:
+    DB_CONFIG = {
+        "host": "localhost",
+        "port": 5432,
+        "dbname": "postgres",
+        "user": "postgres",
+        "password": "postgres"   # <-- replace with your actual password
+    }
+else:
+    DB_CONFIG = {
+        "host": "34.132.5.238",
+        "port": 5432,
+        "dbname": "postgres",
+        "user": "postgres",
+        "password": "postgres" 
+    }
 def get_connection():
     return psycopg2.connect(**DB_CONFIG)
 
